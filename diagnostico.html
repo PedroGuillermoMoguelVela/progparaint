@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Diagnóstico Écran Infini</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #000;
+            color: #ffd700;
+            padding: 20px;
+        }
+        .test-item {
+            margin: 10px 0;
+            padding: 10px;
+            border: 1px solid #ffd700;
+            border-radius: 5px;
+        }
+        .pass {
+            background: #006400;
+        }
+        .fail {
+            background: #640000;
+        }
+        .info {
+            background: #6400640;
+        }
+        h1 {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔧 Diagnóstico de Écran Infini</h1>
+    <div id="diagnostics"></div>
+
+    <script>
+    async function runDiagnostics() {
+        const diag = document.getElementById('diagnostics');
+        diag.innerHTML = '';
+
+        async function addTest(name, testFn) {
+            try {
+                const result = await testFn();
+                const status = result.success ? 'pass' : 'fail';
+                const message = result.message;
+                diag.innerHTML += `
+                    <div class="test-item ${status}">
+                        ${result.success ? '✅' : '❌'} ${name}: ${message}
+                    </div>
+                `;
+            } catch (error) {
+                diag.innerHTML += `
+                    <div class="test-item fail">
+                        ❌ ${name}: ${error.message}
+                    </div>
+                `;
+            }
+        }
+
+        // Test 1: Backend disponible
+        await addTest('Backend disponible', async () => {
+            const response = await fetch('http://localhost:3000/api/movies');
+            if (response.ok) {
+                const data = await response.json();
+                return { success: true, message: `${data.length} películas cargadas` };
+            }
+            return { success: false, message: `Error ${response.status}` };
+        });
+
+        // Test 2: Frontend JS cargado
+        await addTest('Frontend API JS', async () => {
+            if (typeof MovieAPI === 'undefined') {
+                return { success: false, message: 'MovieAPI no está definida' };
+            }
+            return { success: true, message: 'MovieAPI cargada correctamente' };
+        });
+
+        // Test 3: Frontend Integration JS
+        await addTest('Frontend Integration JS', async () => {
+            if (typeof displayMovies === 'undefined') {
+                return { success: false, message: 'displayMovies no está definida' };
+            }
+            return { success: true, message: 'displayMovies cargada correctamente' };
+        });
+
+        // Test 4: Contenedor HTML
+        await addTest('Contenedor HTML', async () => {
+            const container = document.getElementById('movies-container');
+            if (!container) {
+                return { success: false, message: 'No existe #movies-container' };
+            }
+            return { success: true, message: 'Contenedor encontrado' };
+        });
+
+        // Test 5: Elementos de registro
+        await addTest('Elementos de autenticación', async () => {
+            const registerForm = document.getElementById('registerForm');
+            const loginForm = document.getElementById('loginForm');
+            if (!registerForm || !loginForm) {
+                return { success: false, message: 'Faltan formularios' };
+            }
+            return { success: true, message: 'Formularios encontrados' };
+        });
+
+        // Test 6: Intentar cargar películas
+        await addTest('Cargar películas', async () => {
+            try {
+                const movies = await new MovieAPI().getAllMovies();
+                return { success: true, message: `${movies.length} películas cargadas desde API` };
+            } catch (error) {
+                return { success: false, message: error.message };
+            }
+        });
+
+        // Test 7: Intentar registro
+        await addTest('Registro', async () => {
+            try {
+                const result = await new MovieAPI().register(
+                    'test' + Date.now() + '@example.com',
+                    '123456',
+                    'Test'
+                );
+                if (result.message === 'Usuario registrado') {
+                    return { success: true, message: 'Registro funciona' };
+                }
+                return { success: false, message: JSON.stringify(result) };
+            } catch (error) {
+                return { success: false, message: error.message };
+            }
+        });
+
+        diag.innerHTML += '<hr/>';
+        diag.innerHTML += '<a href="index.html" class="btn" style="color: #ffd700; text-decoration: underline; cursor: pointer;">← Volver a la aplicación</a>';
+    }
+
+    runDiagnostics();
+    </script>
+</body>
+</html>

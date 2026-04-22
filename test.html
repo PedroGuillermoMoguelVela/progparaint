@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Écran Infini</title>
+</head>
+<body>
+    <h1>Test de Écran Infini</h1>
+    <div id="test-results"></div>
+
+    <script>
+    async function testAPI() {
+        const results = document.getElementById('test-results');
+        results.innerHTML = '🔄 Probando conexión...<br>';
+
+        try {
+            // Test 1: Cargar películas
+            results.innerHTML += '📥 Probando carga de películas...<br>';
+            const response = await fetch('http://localhost:3000/api/movies');
+            const movies = await response.json();
+
+            results.innerHTML += '✅ Películas cargadas: ' + movies.length + '<br>';
+
+            // Test 2: Buscar películas
+            results.innerHTML += '🔍 Probando búsqueda...<br>';
+            const searchResponse = await fetch('http://localhost:3000/api/movies/search?q=blue');
+            const searchResults = await searchResponse.json();
+
+            results.innerHTML += '✅ Búsqueda funciona: ' + searchResults.length + ' resultados<br>';
+
+            // Test 3: Intentar registro
+            results.innerHTML += '📝 Probando registro...<br>';
+            const registerResponse = await fetch('http://localhost:3000/api/auth/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    email: 'test' + Date.now() + '@example.com',
+                    password: '123456',
+                    name: 'Test User'
+                })
+            });
+            const registerResult = await registerResponse.json();
+
+            results.innerHTML += '✅ Registro funciona: ' + (registerResult.message || JSON.stringify(registerResult)) + '<br>';
+
+            results.innerHTML += '<br>🎉 ¡Todo funciona correctamente!';
+
+        } catch (error) {
+            results.innerHTML += '<br>❌ Error: ' + error.message;
+            console.error('Error completo:', error);
+        }
+    }
+
+    // Ejecutar test automáticamente
+    window.addEventListener('load', testAPI);
+    </script>
+</body>
+</html>

@@ -27,6 +27,16 @@
                     <li class="nav-item"><a class="nav-link texto-cuerpo" href="#conocenos">Conócenos</a></li>
                     <li class="nav-item"><a class="nav-link texto-cuerpo" href="#galeria">Peliculas</a></li>
                     <li class="nav-item"><a class="nav-link texto-cuerpo" href="#formalidades">Contactanos </a></li>
+                    <li class="nav-item ms-3">
+                        <div id="auth-section">
+                            <button class="btn btn-outline-warning btn-sm me-2" id="loginButton">Iniciar Sesión</button>
+                            <button class="btn btn-warning btn-sm" id="registerButton">Registrarse</button>
+                        </div>
+                        <div id="user-section" style="display: none;">
+                            <span class="text-warning me-2" id="user-name"></span>
+                            <button class="btn btn-outline-danger btn-sm" id="logoutButton">Cerrar Sesión</button>
+                        </div>
+                    </li>
                 </ul>
             </div>
         </div>
@@ -87,132 +97,96 @@
         <section id="galeria">
             <h2 class="titulo-principal text-warning text-center mb-4">SELECCIÓN</h2>
             
-            <div class="row">
-
-                <div class="col-md-3 mb-4">
-                    <div class="card h-100 bg-dark text-white border-warning">
-                        <img src="./img/PerfectBluw.jpg" class="card-img-top" alt="Perfect Blue">
-                        <div class="card-body">
-                            <h5 class="card-title titulo-carousel text-warning">Perfect Blue</h5>
-                            <p class="card-text texto-cuerpo small">Un thriller psicológico animado que difumina la línea entre la realidad y la fantasía.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-3 mb-4">
-                    <div class="card h-100 bg-dark text-white border-warning">
-                        <img src="./img/KB.jpg" class="card-img-top" alt="Kill Bill">
-                        <div class="card-body">
-                            <h5 class="card-title titulo-carousel text-warning">Kill Bill</h5>
-                            <p class="card-text texto-cuerpo small">Una épica historia de venganza llena de acción, sangre y referencias al cine de artes marciales.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-3 mb-4">
-                    <div class="card h-100 bg-dark text-white border-warning">
-                        <img src="./img/PortraitOf.webp" class="card-img-top" alt="Portrait">
-                        <div class="card-body">
-                            <h5 class="card-title titulo-carousel text-warning">Portrait of a Lady on Fire</h5>
-                            <p class="card-text texto-cuerpo small">Un romance de época visualmente deslumbrante que explora la mirada y el deseo.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-3 mb-4">
-                    <div class="card h-100 bg-dark text-white border-warning">
-                        <img src="./img/Blue jasmine.webp" class="card-img-top" alt="Blue Jasmine">
-                        <div class="card-body">
-                            <h5 class="card-title titulo-carousel text-warning">Blue Jasmine</h5>
-                            <p class="card-text texto-cuerpo small">El retrato tragicómico de una mujer de la alta sociedad lidiando con su caída en desgracia.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-3 mb-4">
-                    <div class="card h-100 bg-dark text-white border-warning">
-                        <img src="./img/eyes.webp" class="card-img-top" alt="Eyes Wide Shut">
-                        <div class="card-body">
-                            <h5 class="card-title titulo-carousel text-warning">Eyes Wide Shut</h5>
-                            <p class="card-text texto-cuerpo small">Una odisea onírica y perturbadora sobre el matrimonio, los celos y el deseo oculto.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-3 mb-4">
-                    <div class="card h-100 bg-dark text-white border-warning">
-                        <img src="./img/blackSwan.webp" class="card-img-top" alt="Black Swan">
-                        <div class="card-body">
-                            <h5 class="card-title titulo-carousel text-warning">Black Swan</h5>
-                            <p class="card-text texto-cuerpo small">El descenso a la locura de una bailarina consumida por la búsqueda de la perfección.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-3 mb-4">
-                    <div class="card h-100 bg-dark text-white border-warning">
-                        <img src="./img/maria.jpeg" class="card-img-top" alt="Maria">
-                        <div class="card-body">
-                            <h5 class="card-title titulo-carousel text-warning">Maria</h5>
-                            <p class="card-text texto-cuerpo small">Un intenso drama biográfico que explora la vida y el legado de una figura icónica.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-3 mb-4">
-                    <div class="card h-100 bg-dark text-white border-warning">
-                        <img src="./img/AmericanPsycho.png" class="card-img-top" alt="American Psycho">
-                        <div class="card-body">
-                            <h5 class="card-title titulo-carousel text-warning">American Psycho</h5>
-                            <p class="card-text texto-cuerpo small">Una sátira oscura y sangrienta sobre la superficialidad y el vacío del yuppie neoyorquino.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-3 mb-4">
-                    <div class="card h-100 bg-dark text-white border-warning">
-                        <img src="./img/Marie Antoinette.jpg" class="card-img-top" alt="Marie Antoinette">
-                        <div class="card-body">
-                            <h5 class="card-title titulo-carousel text-warning">Marie Antoinette</h5>
-                            <p class="card-text texto-cuerpo small">Una visión pop e incomprendida de la icónica reina de Francia, atrapada en el lujo.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-3 mb-4">
-                    <div class="card h-100 bg-dark text-white border-warning">
-                        <img src="./img/LOSTINTRANSLATIONS_1957x.jpg" class="card-img-top" alt="Lost in Translation">
-                        <div class="card-body">
-                            <h5 class="card-title titulo-carousel text-warning">Lost in Translation</h5>
-                            <p class="card-text texto-cuerpo small">Dos almas solitarias encuentran una conexión fugaz en medio del neón de Tokio.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-3 mb-4">
-                    <div class="card h-100 bg-dark text-white border-warning">
-                        <img src="./img/Cruel intentions .webp" class="card-img-top" alt="Cruel Intentions">
-                        <div class="card-body">
-                            <h5 class="card-title titulo-carousel text-warning">Cruel Intentions</h5>
-                            <p class="card-text texto-cuerpo small">Juegos de poder, seducción y manipulación entre los adolescentes de la élite de Manhattan.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-3 mb-4">
-                    <div class="card h-100 bg-dark text-white border-warning">
-                        <img src="./img/Poorthings.jpg" class="card-img-top" alt="Poor Things">
-                        <div class="card-body">
-                            <h5 class="card-title titulo-carousel text-warning">Poor Things</h5>
-                            <p class="card-text texto-cuerpo small">Un cuento de hadas surrealista y feminista sobre el despertar y la evolución de Bella Baxter.</p>
-                        </div>
-                    </div>
-                </div>
-
+            <div class="row" id="movies-container">
+                <!-- Las películas se cargarán dinámicamente desde el backend -->
             </div>
         </section>
 
         </section>
+    </div>
+
+    <!-- Modales de autenticación -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content bg-dark text-white">
+                <div class="modal-header border-warning">
+                    <h5 class="modal-title text-warning">Iniciar Sesión</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control bg-dark text-white border-warning" id="loginEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Contraseña</label>
+                            <input type="password" class="form-control bg-dark text-white border-warning" id="loginPassword" required>
+                        </div>
+                        <button type="submit" class="btn btn-warning w-100">Iniciar Sesión</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="registerModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content bg-dark text-white">
+                <div class="modal-header border-warning">
+                    <h5 class="modal-title text-warning">Registrarse</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="registerForm">
+                        <div class="mb-3">
+                            <label class="form-label">Nombre</label>
+                            <input type="text" class="form-control bg-dark text-white border-warning" id="registerName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control bg-dark text-white border-warning" id="registerEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Contraseña</label>
+                            <input type="password" class="form-control bg-dark text-white border-warning" id="registerPassword" required>
+                        </div>
+                        <button type="submit" class="btn btn-warning w-100">Registrarse</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de reseñas -->
+    <div class="modal fade" id="reviewModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content bg-dark text-white">
+                <div class="modal-header border-warning">
+                    <h5 class="modal-title text-warning" id="reviewModalTitle">Agregar Reseña</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="reviewForm">
+                        <div class="mb-3">
+                            <label class="form-label">Calificación (1-5)</label>
+                            <select class="form-control bg-dark text-white border-warning" id="reviewRating" required>
+                                <option value="5">⭐⭐⭐⭐⭐ (5)</option>
+                                <option value="4">⭐⭐⭐⭐ (4)</option>
+                                <option value="3">⭐⭐⭐ (3)</option>
+                                <option value="2">⭐⭐ (2)</option>
+                                <option value="1">⭐ (1)</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Comentario</label>
+                            <textarea class="form-control bg-dark text-white border-warning" id="reviewComment" rows="3" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-warning w-100">Enviar Reseña</button>
+                    </form>
+                </div>
+            </div>
+        </div>
     </div>
 
     <footer id="formalidades" class="bg-black text-white text-center py-4 mt-5 border-top border-warning">
@@ -225,13 +199,26 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
+    <script src="frontend-api.js"></script>
+    <script src="frontend-integration-simple.js"></script>
+
     <script>
     $(document).ready(function() {
+        // Inicializar la aplicación
+        initializeApp();
+
+        // Configurar búsqueda con debounce
+        let searchTimeout;
         $("#inputBuscador").on("keyup", function() {
-            var valor = $(this).val().toLowerCase();
-            $("#galeria .col-md-3").filter(function() {
-                $(this).toggle($(this).text().toLowerCase().indexOf(valor) > -1);
-            });
+            clearTimeout(searchTimeout);
+            const query = $(this).val();
+            searchTimeout = setTimeout(() => {
+                if (query.length > 0) {
+                    searchMovies(query);
+                } else {
+                    loadMovies();
+                }
+            }, 300);
         });
     });
     </script>

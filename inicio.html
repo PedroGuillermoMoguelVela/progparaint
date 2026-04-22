@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Écran Infini | Curador de Cine</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #000;
+            color: #fff;
+        }
+        .navbar {
+            background-color: #1a1a1a;
+            border-bottom: 2px solid #ffd700;
+        }
+        .navbar-brand {
+            color: #ffd700 !important;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        h1, h2 {
+            color: #ffd700;
+        }
+        .card {
+            background-color: #1a1a1a;
+            border: 2px solid #ffd700;
+            color: #fff;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        }
+        .btn-warning {
+            background-color: #ffd700;
+            border-color: #ffd700;
+            color: #000;
+        }
+        .btn-warning:hover {
+            background-color: #ffed4e;
+        }
+        .search-input {
+            background-color: #2a2a2a;
+            border: 2px solid #ffd700;
+            color: #fff;
+        }
+        .search-input:focus {
+            background-color: #2a2a2a;
+            border: 2px solid #ffed4e;
+            color: #fff;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+        .loading {
+            text-align: center;
+            padding: 40px;
+            font-size: 1.2rem;
+            color: #ffd700;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <span class="navbar-brand">🎬 ÉCRAN INFINI</span>
+            <div class="ms-auto">
+                <button class="btn btn-warning btn-sm me-2" onclick="mostrarRegistro()">Registrarse</button>
+                <button class="btn btn-outline-warning btn-sm" onclick="mostrarLogin()">Iniciar Sesión</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <h1 class="text-center mb-4">🎭 Galería de Películas</h1>
+        
+        <div class="row justify-content-center mb-4">
+            <div class="col-md-6">
+                <input type="text" id="buscador" class="form-control search-input" 
+                       placeholder="🔍 Buscar película..." 
+                       onkeyup="filtrarPeliculas()">
+            </div>
+        </div>
+
+        <div id="peliculas" class="row">
+            <div class="loading">Cargando películas...</div>
+        </div>
+    </div>
+
+    <!-- Modal de Registro -->
+    <div id="modalRegistro" class="modal" style="display:none; background: rgba(0,0,0,0.8);">
+        <div class="modal-dialog" style="margin-top: 100px;">
+            <div class="modal-content" style="background: #1a1a1a; border: 2px solid #ffd700;">
+                <div class="modal-header" style="border-bottom: 1px solid #ffd700;">
+                    <h5 style="color: #ffd700;">📝 Registrarse</h5>
+                    <button onclick="cerrarRegistro()" style="background: none; border: none; color: #ffd700; font-size: 1.5rem; cursor: pointer;">×</button>
+                </div>
+                <div class="modal-body">
+                    <form id="formRegistro" onsubmit="registrar(event)">
+                        <div class="mb-3">
+                            <label style="color: #ffd700;">Nombre:</label>
+                            <input type="text" id="regNombre" class="form-control search-input" required>
+                        </div>
+                        <div class="mb-3">
+                            <label style="color: #ffd700;">Email:</label>
+                            <input type="email" id="regEmail" class="form-control search-input" required>
+                        </div>
+                        <div class="mb-3">
+                            <label style="color: #ffd700;">Contraseña:</label>
+                            <input type="password" id="regPassword" class="form-control search-input" required>
+                        </div>
+                        <button type="submit" class="btn btn-warning w-100">Crear Cuenta</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Login -->
+    <div id="modalLogin" class="modal" style="display:none; background: rgba(0,0,0,0.8);">
+        <div class="modal-dialog" style="margin-top: 100px;">
+            <div class="modal-content" style="background: #1a1a1a; border: 2px solid #ffd700;">
+                <div class="modal-header" style="border-bottom: 1px solid #ffd700;">
+                    <h5 style="color: #ffd700;">🔐 Iniciar Sesión</h5>
+                    <button onclick="cerrarLogin()" style="background: none; border: none; color: #ffd700; font-size: 1.5rem; cursor: pointer;">×</button>
+                </div>
+                <div class="modal-body">
+                    <form id="formLogin" onsubmit="loginUsuario(event)">
+                        <div class="mb-3">
+                            <label style="color: #ffd700;">Email:</label>
+                            <input type="email" id="loginEmail" class="form-control search-input" required>
+                        </div>
+                        <div class="mb-3">
+                            <label style="color: #ffd700;">Contraseña:</label>
+                            <input type="password" id="loginPassword" class="form-control search-input" required>
+                        </div>
+                        <button type="submit" class="btn btn-warning w-100">Iniciar Sesión</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="frontend-api.js"></script>
+
+    <script>
+    const movieAPI = new MovieAPI();
+    let todasLasPeliculas = [];
+
+    // Cargar películas al abrir la página
+    async function cargarPeliculas() {
+        try {
+            console.log('Cargando películas...');
+            todasLasPeliculas = await movieAPI.getAllMovies();
+            console.log('Películas cargadas:', todasLasPeliculas.length);
+            mostrarPeliculas(todasLasPeliculas);
+        } catch (error) {
+            console.error('Error:', error);
+            document.getElementById('peliculas').innerHTML = '<div class="loading">Error al cargar películas: ' + error.message + '</div>';
+        }
+    }
+
+    function mostrarPeliculas(peliculas) {
+        const contenedor = document.getElementById('peliculas');
+        
+        if (!peliculas || peliculas.length === 0) {
+            contenedor.innerHTML = '<div class="loading">No hay películas</div>';
+            return;
+        }
+
+        contenedor.innerHTML = peliculas.map(pelicula => `
+            <div class="col-md-3 mb-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">${pelicula.title}</h5>
+                        <p class="card-text">${pelicula.review}</p>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function filtrarPeliculas() {
+        const busqueda = document.getElementById('buscador').value.toLowerCase();
+        
+        if (!busqueda) {
+            mostrarPeliculas(todasLasPeliculas);
+            return;
+        }
+
+        const filtradas = todasLasPeliculas.filter(p =>
+            p.title.toLowerCase().includes(busqueda) ||
+            p.review.toLowerCase().includes(busqueda)
+        );
+        
+        mostrarPeliculas(filtradas);
+    }
+
+    function mostrarRegistro() {
+        document.getElementById('modalRegistro').style.display = 'block';
+    }
+
+    function cerrarRegistro() {
+        document.getElementById('modalRegistro').style.display = 'none';
+    }
+
+    function mostrarLogin() {
+        document.getElementById('modalLogin').style.display = 'block';
+    }
+
+    function cerrarLogin() {
+        document.getElementById('modalLogin').style.display = 'none';
+    }
+
+    async function registrar(event) {
+        event.preventDefault();
+        const nombre = document.getElementById('regNombre').value;
+        const email = document.getElementById('regEmail').value;
+        const password = document.getElementById('regPassword').value;
+
+        try {
+            const resultado = await movieAPI.register(email, password, nombre);
+            if (resultado.message === 'Usuario registrado') {
+                alert('¡Usuario registrado! Ahora puedes iniciar sesión.');
+                cerrarRegistro();
+                document.getElementById('formRegistro').reset();
+            } else {
+                alert('Error: ' + resultado.error || JSON.stringify(resultado));
+            }
+        } catch (error) {
+            alert('Error: ' + error.message);
+        }
+    }
+
+    async function loginUsuario(event) {
+        event.preventDefault();
+        const email = document.getElementById('loginEmail').value;
+        const password = document.getElementById('loginPassword').value;
+
+        try {
+            const resultado = await movieAPI.login(email, password);
+            if (resultado.token) {
+                alert('¡Bienvenido!');
+                cerrarLogin();
+                document.getElementById('formLogin').reset();
+                location.reload();
+            } else {
+                alert('Credenciales incorrectas');
+            }
+        } catch (error) {
+            alert('Error: ' + error.message);
+        }
+    }
+
+    // Cargar películas cuando se carga la página
+    window.addEventListener('DOMContentLoaded', cargarPeliculas);
+    </script>
+</body>
+</html>
