@@ -1,8 +1,7 @@
 // Archivo: frontend-api.js
 // Configuración de la API para conectar con el backend
 
-const API_BASE_URL = 'ecran-infini-backend-production.up.railway.app';
-
+const API_BASE_URL = 'https://ecran-infini-backend-production.up.railway.app/api';
 class MovieAPI {
   constructor() {
     this.token = localStorage.getItem('authToken');
