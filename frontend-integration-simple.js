@@ -213,9 +213,12 @@ function setupEventListeners() {
   const registerForm = document.getElementById('registerForm');
   const reviewForm = document.getElementById('reviewForm');
 
+  const contactForm = document.getElementById('contactForm');
+
   if (loginForm) loginForm.addEventListener('submit', handleLogin);
   if (registerForm) registerForm.addEventListener('submit', handleRegister);
   if (reviewForm) reviewForm.addEventListener('submit', handleReview);
+  if (contactForm) contactForm.addEventListener('submit', handleContact);
 
   const loginButton = document.getElementById('loginButton');
   const registerButton = document.getElementById('registerButton');
@@ -391,6 +394,47 @@ async function showReviewModal(movieId) {
     modal.dataset.movieId = movieId;
     const bsModal = bootstrap.Modal.getOrCreateInstance(modal);
     bsModal.show();
+  }
+}
+
+// ============ FORMULARIO DE CONTACTO ============
+
+async function handleContact(event) {
+  event.preventDefault();
+
+  const name    = document.getElementById('contactName').value.trim();
+  const email   = document.getElementById('contactEmail').value.trim();
+  const message = document.getElementById('contactMessage').value.trim();
+  const btn      = document.getElementById('contactSubmitBtn');
+  const feedback = document.getElementById('contactFeedback');
+
+  btn.disabled = true;
+  btn.textContent = 'Enviando...';
+
+  try {
+    const response = await fetch('http://localhost:3000/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, email, message })
+    });
+
+    const data = await response.json();
+
+    if (response.ok) {
+      feedback.className = 'mt-3 text-center text-success texto-cuerpo';
+      feedback.textContent = '¡Mensaje enviado correctamente!';
+      document.getElementById('contactForm').reset();
+    } else {
+      feedback.className = 'mt-3 text-center text-danger texto-cuerpo';
+      feedback.textContent = data.error || 'Error al enviar el mensaje.';
+    }
+  } catch (error) {
+    feedback.className = 'mt-3 text-center text-danger texto-cuerpo';
+    feedback.textContent = 'No se pudo conectar con el servidor.';
+  } finally {
+    feedback.style.display = 'block';
+    btn.disabled = false;
+    btn.textContent = 'Enviar mensaje';
   }
 }
 
